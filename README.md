@@ -37,4 +37,13 @@ Docker/Compose users merge `deploy/compose.snippet.yaml` into Anthology's `compo
 
 The service listens on port 8420 (`ANTHOLOGY_SOURCE_PORT`); ports 8420–8429 are reserved for source services.
 
-Status: placeholder – nothing built yet.
+## Status
+
+Placeholder – nothing built yet. Work continues here once the description of the source service interface in the core repository is finished.
+
+Open points:
+
+- [#1](https://github.com/anthology-sources/anthology-source-streamrip/issues/1) – the v1 contract has no flow for Tidal's device-code login
+- [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
+- [#3](https://github.com/anthology-sources/anthology-source-streamrip/issues/3) – server-sent events are documented here but not part of the v1 contract
+- [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them

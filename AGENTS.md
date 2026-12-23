@@ -66,6 +66,13 @@ Run the tests and linters before finishing a task.
 
 - Conventional Commits (`feat(api): …`, `fix(adapter): …`).
 
+## Project state and findings
+
+- **The repository is the only place for project state.** Never use an agent's own memory (for example Claude Code's memory directory) for this project, neither to save nor to look up its state.
+- **Record findings as GitHub issues** in this repository: open questions, gaps in the contract, bugs and upstream problems. Search the existing issues first; write what was found, where, and what is needed.
+- `README.md` › Status holds the current state in short and links the issues. Update it when the state changes.
+- Never put credentials, tokens or personal data in an issue; issues are public.
+
 ## License
 
 This repository is **GPL-3.0-only**. It must stay GPL-3.0-only because it uses streamrip. It is never imported by the MIT core.
