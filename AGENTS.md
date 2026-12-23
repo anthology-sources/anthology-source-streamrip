@@ -65,6 +65,9 @@ Run the tests and linters before finishing a task.
 ## Git
 
 - Conventional Commits (`feat(api): …`, `fix(adapter): …`).
+- **Agents always use the bot account for GitHub**, that is the login of the `gh` CLI (`GH_TOKEN`), for pushes as well as for issues and pull requests. The SSH remote uses a read-only deploy key, so push over HTTPS:
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/anthology-sources/anthology-source-streamrip.git HEAD`
+- Agents never push to `main`; changes go through a branch and a pull request.
 
 ## Project state and findings
 
