@@ -14,10 +14,13 @@ Implements the source service interface v1 defined by the core: [`docs/architect
 | Endpoint | Purpose |
 |---|---|
 | `GET /v1/info` | service id, display name, interface version, capabilities (video: no) |
+| `POST`, `GET`, `DELETE /v1/login/device` | device login at Tidal: start, state, cancel |
+| `POST /v1/logout` | end the session and delete it |
 | `POST /v1/search` | search albums, tracks, playlists |
 | `POST /v1/resolve` | resolve a link into items with ISRC, duration and offered quality |
 | `POST /v1/download` | download items into the shared `imports` volume; returns a task ID |
 | `GET /v1/tasks/{id}` | progress and result (also as server-sent events) |
+| `DELETE /v1/tasks/{id}` | cancel a task |
 | `GET /v1/health` | health, version, login state |
 
 ## Running
@@ -37,4 +40,13 @@ Docker/Compose users merge `deploy/compose.snippet.yaml` into Anthology's `compo
 
 The service listens on port 8420 (`ANTHOLOGY_SOURCE_PORT`); ports 8420–8429 are reserved for source services.
 
-Status: placeholder – nothing built yet.
+## Status
+
+Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login.
+
+Open points:
+
+- [#1](https://github.com/anthology-sources/anthology-source-streamrip/issues/1) – implement the device login of the v1 contract for Tidal
+- [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
+- [#3](https://github.com/anthology-sources/anthology-source-streamrip/issues/3) – server-sent events are documented here but not part of the v1 contract
+- [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them
