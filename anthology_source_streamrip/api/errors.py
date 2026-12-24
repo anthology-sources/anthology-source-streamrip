@@ -2,9 +2,11 @@
 
 import logging
 import math
+import traceback
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
@@ -41,13 +43,26 @@ async def _http_error(_: Request, error: HTTPException) -> JSONResponse:
     return _answer(error.status_code, code, str(error.detail))
 
 
-async def _unexpected(request: Request, error: Exception) -> JSONResponse:
-    logger.error("%s %s failed: %s", request.method, request.url.path, type(error).__name__)
-    return _answer(500, "upstream_failed", "The service failed unexpectedly.")
+async def _unexpected(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Answers unexpected errors here and not in an exception handler: the server would log those
+    with their text, and the text may contain a provider's answer (issue #7)."""
+    try:
+        return await call_next(request)
+    except Exception as error:
+        logger.error(
+            "%s %s failed: %s\n%s",
+            request.method,
+            request.url.path,
+            type(error).__name__,
+            "".join(traceback.format_tb(error.__traceback__)),
+        )
+        return _answer(500, "upstream_failed", "The service failed unexpectedly.")
 
 
 def install(app: FastAPI) -> None:
     app.add_exception_handler(SourceError, _source_error)
     app.add_exception_handler(RequestValidationError, _invalid)
     app.add_exception_handler(HTTPException, _http_error)
-    app.add_exception_handler(Exception, _unexpected)
+    app.middleware("http")(_unexpected)

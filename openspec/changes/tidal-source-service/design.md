@@ -25,7 +25,8 @@ These decisions fill what the contract leaves open. They are proposals until thi
 
 The adapter uses streamrip's `TidalClient` for sessions, API requests, metadata and stream addresses, and its tagger for tags and covers. It does not use its download classes (`Track`, `fast_async_download`), its database or its configuration file.
 
-- The service sends the three OAuth requests through the client's `_api_post` and reads the answers itself.
+- The service sends the three OAuth requests itself, with streamrip's client data, and reads the answers with their HTTP status. streamrip's `_api_post` drops the status, which is needed to tell a refusal from a temporary failure.
+- streamrip's log is switched off: it contains the device code and whole answers (#7). Its errors arrive as exceptions.
 - The adapter reads the manifest before it accepts a stream, and refuses encrypted ones.
 - streamrip is pinned to an exact version, since the adapter relies on internal functions. An upgrade is a deliberate change.
 - All use of streamrip is in `adapter/`; the other packages only see the adapter's own types and errors.
@@ -70,6 +71,8 @@ The front cover is embedded with up to 1280 pixels, the largest size that stream
 ### 7. Logout is local
 
 streamrip has no function to revoke a session at Tidal, so the logout deletes the local session only. The contract allows this. The README says so.
+
+If the stored session cannot be deleted, the logout answers with an error, although the contract asks for `204` in every case: otherwise nobody would learn that tokens are still on the disk. The core does not repeat such a logout yet; the change of the contract and the core is proposed in [anthology-music/anthology#56](https://github.com/anthology-music/anthology/issues/56).
 
 ### 8. Test data for development
 

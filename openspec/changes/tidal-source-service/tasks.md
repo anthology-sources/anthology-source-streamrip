@@ -15,17 +15,17 @@ Each group is one sprint of `docs/sprint-plan.md` and one pull request. A test n
 
 ## 2. Tidal session
 
-- [ ] 2.1 Session file in the state volume; verify permissions, interrupted write and damaged file
-- [ ] 2.2 Device login that asks Tidal by itself; verify with the scenarios of `session` – Device login at Tidal (#1)
-- [ ] 2.3 Renewal and lost sessions, telling definite from temporary failures; verify with the scenarios of both requirements
-- [ ] 2.4 Logout, also during a renewal; verify with its scenarios
-- [ ] 2.5 Protection of secrets in logs and answers; verify with the scenarios of `service` – No secrets outside the state volume (#7)
-- [ ] 2.6 By hand with a real account: log in, restart, log out; request the stream information of a few tracks in both qualities without downloading and note only the format and whether it is encrypted (#4)
+- [x] 2.1 Session file in the state volume; verify permissions, interrupted write and damaged file
+- [x] 2.2 Device login that asks Tidal by itself; verify with the scenarios of `session` – Device login at Tidal (#1)
+- [x] 2.3 Renewal and lost sessions, telling definite from temporary failures; verify with the scenarios of both requirements (Access token refused early: with the search, 3.2)
+- [x] 2.4 Logout, also during a renewal; verify with its scenarios
+- [x] 2.5 Protection of secrets in logs and answers; verify with the scenarios of `service` – No secrets outside the state volume (#7; Debug logging: with the downloads, 5.2)
+- [ ] 2.6 By hand with a real account: log in, restart, log out; request the stream information of a few tracks in both qualities without downloading and note only the format and whether it is encrypted (#4); with `tools/check_tidal.py`
 
 ## 3. Catalogue
 
-- [ ] 3.1 Request budget, rate limits and provider problems in the health; verify with the scenarios of `service` – Rate limits and Health
-- [ ] 3.2 Search with pages and single hits (#6); verify with the scenarios of `catalogue` – Search
+- [ ] 3.1 Request budget (also for the requests of the session), rate limits and provider problems in the health; verify with the scenarios of `service` – Rate limits and Health
+- [ ] 3.2 Search with pages and single hits (#6); verify with the scenarios of `catalogue` – Search and with Access token refused early
 - [ ] 3.3 Links and resolving, including long playlists, videos and unavailable tracks; verify with their scenarios
 - [ ] 3.4 Offered quality and the time limit; verify with their scenarios (#9)
 
@@ -39,7 +39,7 @@ Each group is one sprint of `docs/sprint-plan.md` and one pull request. A test n
 ## 5. Tidal downloads
 
 - [ ] 5.1 Stream selection with fallback and refusal of encrypted streams (#4); verify with the scenarios of `downloads` – Quality of a download and No decryption
-- [ ] 5.2 Download with status and size check that does not block the service (#8); verify with a local test server that breaks off, stalls and answers with errors, and with the scenario Health during downloads
+- [ ] 5.2 Download with status and size check that does not block the service (#8); verify with a local test server that breaks off, stalls and answers with errors, and with the scenarios Health during downloads and Debug logging
 - [ ] 5.3 Tags and cover on generated FLAC and M4A files; verify with their scenarios
 
 ## 6. Acceptance and release

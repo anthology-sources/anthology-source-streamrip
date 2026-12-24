@@ -1,6 +1,8 @@
 """The source service interface v1."""
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
@@ -20,12 +22,21 @@ QUALITIES = ["best", "flac_cd", "aac_320"]
 
 
 def create_app(settings: Settings, adapter: Adapter) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        await adapter.open()
+        try:
+            yield
+        finally:
+            await adapter.close()
+
     # No interactive documentation: it would load scripts from the internet.
     app = FastAPI(
         title="Anthology source service: streamrip",
         version=__version__,
         docs_url=None,
         redoc_url=None,
+        lifespan=lifespan,
     )
     errors.install(app)
     tasks = Tasks()

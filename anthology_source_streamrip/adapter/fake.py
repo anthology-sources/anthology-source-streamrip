@@ -124,6 +124,12 @@ class FakeAdapter:
         self._confirmed_at: datetime | None = None
         self._logins = 0
 
+    async def open(self) -> None:
+        """Nothing to open."""
+
+    async def close(self) -> None:
+        """Nothing to close."""
+
     # --- session
 
     @property
