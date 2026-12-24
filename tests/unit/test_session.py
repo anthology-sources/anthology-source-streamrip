@@ -523,7 +523,7 @@ async def test_logout_that_cannot_delete_says_so(service: Running, settings: Set
     finally:
         settings.state_dir.chmod(0o700)
 
-    await service.adapter.logout()  # as the core repeats it
+    await service.adapter.logout()  # once the volume is repaired
     assert stored(settings) is None
 
 

@@ -90,7 +90,7 @@ The service SHALL report `logged_in` as `false` only when there is no session or
 - **AND** only a refused renewal ends the session
 
 ### Requirement: Logout
-A logout SHALL delete the stored session and cancel a pending login without depending on Tidal. If the stored session cannot be deleted, the answer SHALL be an error, so that the core repeats the logout.
+A logout SHALL delete the stored session and cancel a pending login without depending on Tidal. If the stored session cannot be deleted, the answer SHALL be an error.
 
 #### Scenario: Logged out
 - **WHEN** the service is logged out and restarted
