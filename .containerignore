@@ -1,0 +1,8 @@
+# Only what the image needs.
+*
+!anthology_source_streamrip
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+**/__pycache__

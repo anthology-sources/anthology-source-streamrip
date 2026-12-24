@@ -6,8 +6,8 @@ A sprint is defined by its goal, not by a number of days: it ends when its pull 
 
 | Sprint | Goal | Stories accepted | Issues | State |
 |---|---|---|---|---|
-| 1 – Walking skeleton | The core finds the service in a container; every endpoint answers with test data | – (parts of US-007) | #3 | next |
-| 2 – Tidal session | An admin connects and disconnects a real Tidal account | US-001 | #1, #7 | planned |
+| 1 – Walking skeleton | The core finds the service in a container; every endpoint answers with test data | – (parts of US-007) | #3 | done |
+| 2 – Tidal session | An admin connects and disconnects a real Tidal account | US-001 | #1, #7 | next |
 | 3 – Catalogue | Users search Tidal and open links | US-003, US-004 | #6, #9 | planned |
 | 4 – Download tasks | Orders with test data survive restarts, waiting and cancelling | US-002 | – | planned |
 | 5 – Tidal downloads | A real album arrives complete and tagged | US-005, US-006, US-008 | #4, #8 | planned |

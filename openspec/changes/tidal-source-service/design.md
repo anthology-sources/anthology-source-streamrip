@@ -71,7 +71,11 @@ The front cover is embedded with up to 1280 pixels, the largest size that stream
 
 streamrip has no function to revoke a session at Tidal, so the logout deletes the local session only. The contract allows this. The README says so.
 
-### 8. Tests
+### 8. Test data for development
+
+`python -m anthology_source_streamrip --fake` serves fictional music without contacting Tidal, so the service can be tried with a real core. It reports the source `fake`, so that nothing from it passes as music from Tidal in a library. It is an argument and not a setting, so that no installation gets it by accident.
+
+### 9. Tests
 
 Tests replace the adapter or the HTTP layer below streamrip; no test contacts Tidal. Test audio is generated. As in the core, a test names the scenarios it proves with `@pytest.mark.scenario("<spec> > <requirement> > <scenario>")`.
 
@@ -82,7 +86,7 @@ The contract tests use pydantic models written from the contract until the core 
 - **Tidal changes its private API:** the service fails until streamrip is updated. The adapter reports `upstream_failed` and a message.
 - **Internal functions of streamrip:** pinned version, and tests of the adapter against recorded, anonymised answers.
 - **Terms of service:** users are responsible for their use (README). The service respects limits and does not circumvent protection.
-- **Old dependencies of streamrip** (for example Pillow below 11 and pytest-asyncio below 0.22): accepted for now; they limit our own versions.
+- **Old dependencies of streamrip** (for example Pillow below 11 and pytest-asyncio below 0.22): overridden with current versions in `pyproject.toml`; a test imports the parts we use.
 
 ## Open Questions
 
