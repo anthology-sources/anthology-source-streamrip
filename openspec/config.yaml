@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Project: anthology-source-streamrip – optional source service for Anthology that wraps
+  streamrip (Tidal first) behind the source service interface v1 of the core.
+  Stack: Python 3.12+, uv, FastAPI, pydantic v2, httpx, streamrip as a library; pytest, ruff.
+  Contract (source of truth for endpoints, fields and error codes):
+  https://github.com/anthology-music/anthology/blob/main/docs/architecture/source-service-api.md
+  The core decides about duplicates, quality wishes and the library; this service searches,
+  resolves and downloads into the shared imports volume.
+  Agent rules: AGENTS.md. Use cases and user stories: docs/requirements/. Findings: GitHub issues.
+  Domains: service, session, catalogue, downloads.
+
+rules:
+  proposal:
+    - Name the affected domains (spec folders) explicitly.
+    - Say whether the change needs a change of the contract in the core repository.
+  specs:
+    - Write in English. Requirements use SHALL or MUST.
+    - Every requirement has at least one "#### Scenario:" with WHEN/THEN bullets.
+    - Do not repeat the contract; specify what it leaves open or what this service must prove.
+    - Keep one domain per spec file; do not duplicate requirements across domains – reference them.
+  design:
+    - List new dependencies with license; they must be compatible with GPL-3.0-only.
+  tasks:
+    - Small, verifiable tasks; include tests. Tests never contact a streaming service.
+
+operations:
+  apply:
+    guidance:
+      - Read the contract, the affected specs and AGENTS.md before coding.
+      - Run tests and linters before marking tasks done.
+  archive:
+    guidance:
+      - Make sure openspec validate --strict passes after archiving.
