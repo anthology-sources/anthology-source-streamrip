@@ -39,6 +39,14 @@ The core requests a download with tracks, a quality and a target folder.
 - **Success:** one complete, tagged file per track lies in the target folder.
 - **Guarantee:** a file with a final name is always complete, and nothing was written outside the target folder except the service's own state.
 
+## Acceptance criteria
+
+1. **Given** a resolved album, **when** it is ordered, **then** each available track lies in the target folder as one complete, tagged file, and the core can import them (US-005).
+2. **Given** tracks that cannot be delivered, **when** the order ends, **then** each of them has a reason and all others were delivered (US-005).
+3. **Given** a restart, a rate limit or a lost session during the order, **when** the cause is over, **then** the order ends with the same files as without the interruption (US-006).
+4. **Given** a cancelled order, **when** the service has confirmed it, **then** the target folder holds finished files only (US-006).
+5. **Given** any order, **when** it has ended, **then** nothing outside its target folder and the state volume has changed (US-007).
+
 ## Derived requirements
 
 Change `tidal-source-service`:

@@ -58,6 +58,7 @@ An interrupted track starts again from its beginning: tracks are small, and stre
 | Tracks at the same time | 1 | 1–4 |
 | Attempts per track | 3 | fixed |
 | Pauses between attempts | 5 s, 30 s | fixed |
+| Time without data until an attempt fails | 30 s | fixed |
 | Ended tasks readable | 24 h | fixed (contract: at least 1 h) |
 
 The defaults are careful on purpose: a blocked account is worse than a slow order.

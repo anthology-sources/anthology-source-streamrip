@@ -36,6 +36,13 @@ The user searches for a text or pastes a link.
 - **Success:** the user sees the tracks with the quality they can really get.
 - **Guarantee:** nothing was downloaded or written.
 
+## Acceptance criteria
+
+1. **Given** a connected account, **when** a user searches for an existing album and opens it, **then** all its tracks are shown in order with the quality the service can deliver (US-003).
+2. **Given** the link of the same album, **when** the user pastes it, **then** the same tracks are shown (US-004).
+3. **Given** any failure (unsupported link, item gone, rate limit, logged out, Tidal unreachable), **when** the user searches or pastes a link, **then** the service names this reason within nine seconds and never answers with an empty result instead (US-003, US-004).
+4. **Given** the imports volume before a search, **when** the user has searched and resolved, **then** it is unchanged.
+
 ## Derived requirements
 
 Change `tidal-source-service`:

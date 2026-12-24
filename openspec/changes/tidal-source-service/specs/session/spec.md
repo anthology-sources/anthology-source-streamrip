@@ -34,6 +34,14 @@ The service SHALL log in to Tidal with a device login and SHALL ask Tidal for th
 - **WHEN** one request for the outcome fails because Tidal cannot be reached
 - **THEN** the login stays `pending` and the service asks again
 
+#### Scenario: Login cancelled
+- **WHEN** a pending login is cancelled
+- **THEN** the login is `none`, and a session that existed before is still valid
+
+#### Scenario: Service restarted during the login
+- **WHEN** the service restarts while a login is pending
+- **THEN** the login is `none`
+
 #### Scenario: Confirmed after a cancel
 - **WHEN** a login is cancelled and the link is confirmed afterwards
 - **THEN** the service does not become logged in through it
@@ -48,6 +56,10 @@ The service SHALL keep its session in the state volume across restarts and SHALL
 #### Scenario: Token about to expire
 - **WHEN** the access token expires in less than one day
 - **THEN** the service renews the session and stores the new tokens
+
+#### Scenario: Write interrupted
+- **WHEN** the service is killed while it stores renewed tokens
+- **THEN** it finds a complete session at the next start
 
 #### Scenario: Restart without network
 - **WHEN** the service starts with a stored session and Tidal is unreachable

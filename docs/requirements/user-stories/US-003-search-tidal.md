@@ -29,10 +29,20 @@
    - **when** I search,
    - **then** I learn that the source is limited, instead of seeing an empty result.
 
+6. **Tidal slow**
+   - **Given** Tidal does not answer,
+   - **when** I search,
+   - **then** I learn within ten seconds that the source did not answer.
+7. **Nothing found**
+   - **Given** Tidal has no hit,
+   - **when** I search,
+   - **then** I see an empty result and no error.
+
 ## Requirements
 
 Change `tidal-source-service`:
 
-- `catalogue` – Search (criteria 1–3)
+- `catalogue` – Search (criteria 1–3, 7)
 - `catalogue` – Honest offered quality (criterion 4)
 - `service` – Rate limits (criterion 5)
+- `catalogue` – Answers in time (criterion 6)

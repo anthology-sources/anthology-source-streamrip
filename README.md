@@ -42,7 +42,7 @@ The service listens on port 8420 (`ANTHOLOGY_SOURCE_PORT`); ports 8420–8429 ar
 
 ## Status
 
-Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress.
+Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
 
 Open points:
 

@@ -10,7 +10,7 @@ Anthology offers streaming sources only through optional source services (core A
 - Admins connect Tidal by confirming a link and can disconnect it again (UC-001).
 - Users search Tidal and paste links (UC-002).
 - The core lets the service download tracks into the shared imports volume. Downloads survive restarts, rate limits and lost sessions, and can be cancelled (UC-003).
-- The service is published as a container image for the Anthology pod.
+- Admins install the service as a container with safe defaults and see its state (UC-004).
 
 Not part of this change: Qobuz, Deezer and SoundCloud, videos, lossless hi-res (#9), lyrics, and more than one account.
 
@@ -18,7 +18,7 @@ Not part of this change: Qobuz, Deezer and SoundCloud, videos, lossless hi-res (
 
 ### New Capabilities
 
-- `service`: the interface, health, rate limits and the protection of secrets.
+- `service`: the interface, configuration, container, health, rate limits and the protection of secrets.
 - `session`: device login, renewal, lost sessions and logout.
 - `catalogue`: search, links, tracks and offered quality.
 - `downloads`: tasks, files, quality, failures, waiting, restart and cancelling.

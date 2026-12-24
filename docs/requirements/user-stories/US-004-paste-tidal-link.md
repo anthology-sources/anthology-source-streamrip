@@ -29,9 +29,14 @@
    - **when** I paste it,
    - **then** I learn that the link is not supported.
 
+6. **Item gone**
+   - **Given** a link to an album that Tidal no longer has,
+   - **when** I paste it,
+   - **then** I learn that it was not found.
+
 ## Requirements
 
 Change `tidal-source-service`:
 
-- `catalogue` – Links (criteria 1, 5)
+- `catalogue` – Links (criteria 1, 5, 6)
 - `catalogue` – Resolved tracks (criteria 1–4)

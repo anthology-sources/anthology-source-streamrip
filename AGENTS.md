@@ -31,10 +31,11 @@ Instructions for AI coding agents (Claude Code, opencode and others) working in 
 As in the core repository. The source of truth for behavior is `openspec/specs/<domain>/spec.md`; the domains are `service`, `session`, `catalogue` and `downloads`. Use cases and user stories are in `docs/requirements/`.
 
 1. Before implementing anything that changes behavior, read the contract and the affected specs.
-2. New or changed behavior needs an OpenSpec change in `openspec/changes/<change-name>/` (proposal, design if needed, tasks, delta specs).
+2. New or changed behavior needs an OpenSpec change in `openspec/changes/<change-name>/` (proposal, design if needed, tasks, delta specs). Use the `opsx` commands (`/opsx:propose`, `/opsx:update`, `/opsx:apply`, `/opsx:archive`; in opencode `/opsx-propose` etc.).
 3. Implement only what the change's tasks describe; tick tasks off as you go.
 4. Archive the change when done so that the specs reflect the new state.
-5. Specs never repeat the contract; they define what it leaves open.
+5. Work in the order of `docs/sprint-plan.md`; its definition of done applies to every pull request.
+6. Specs never repeat the contract; they define what it leaves open.
 
 Requirements use **SHALL/MUST**; every requirement has at least one `#### Scenario:` with **WHEN/THEN**. A test names the scenarios it proves: `@pytest.mark.scenario("<spec> > <requirement> > <scenario>")`.
 

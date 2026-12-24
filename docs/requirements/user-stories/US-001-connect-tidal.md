@@ -29,14 +29,31 @@
    - **when** Tidal is unreachable for a while,
    - **then** I do not have to log in again afterwards.
 
+6. **Cancelled**
+   - **Given** a login is pending,
+   - **when** I cancel it and the link is confirmed afterwards,
+   - **then** Tidal is not connected through it.
+7. **Tidal not reachable**
+   - **Given** Tidal cannot be reached,
+   - **when** I start the login,
+   - **then** I learn that it failed and why, and can start again.
+8. **Access withdrawn at Tidal**
+   - **Given** Tidal is connected,
+   - **when** I withdraw the access in my Tidal account,
+   - **then** Anthology shows that the login is missing.
+9. **Secrets**
+   - **Given** I send the service's log to someone for help,
+   - **when** they read it,
+   - **then** they find nothing that gives access to my account.
+
 ## Requirements
 
 Change `tidal-source-service`:
 
-- `session` – Device login at Tidal (criteria 1–3)
+- `session` – Device login at Tidal (criteria 1–3, 6, 7)
 - `session` – Session kept and renewed (criteria 4, 5)
-- `session` – Lost session (criterion 5)
-- `service` – No secrets outside the state volume
+- `session` – Lost session (criteria 5, 8)
+- `service` – No secrets outside the state volume (criterion 9)
 
 ## Notes
 

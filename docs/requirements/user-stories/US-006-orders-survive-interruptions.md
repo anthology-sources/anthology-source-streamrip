@@ -29,6 +29,11 @@
    - **when** I cancel the order,
    - **then** the seven finished files stay, and nothing remains of the unfinished one.
 
+6. **Cancel while waiting**
+   - **Given** my order waits for a login,
+   - **when** I cancel it and an admin logs in afterwards,
+   - **then** nothing more is downloaded for it.
+
 ## Requirements
 
 Change `tidal-source-service`:
@@ -37,4 +42,4 @@ Change `tidal-source-service`:
 - `downloads` – Waiting tasks (criteria 2, 3)
 - `service` – Rate limits (criterion 2)
 - `downloads` – Failed tracks (criterion 4)
-- `downloads` – Cancel (criterion 5)
+- `downloads` – Cancel (criteria 5, 6)

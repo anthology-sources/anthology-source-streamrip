@@ -14,6 +14,14 @@ The service SHALL search albums, tracks and playlists and SHALL return the resul
 - **THEN** the pages contain 20, 20 and 5 different results
 - **AND** `next_page` is `null` on the third
 
+#### Scenario: More hits than the limit
+- **WHEN** Tidal has more than 100 albums for the query
+- **THEN** the first 100 can be read page by page, and `next_page` is `null` on the last of these pages
+
+#### Scenario: Nothing found
+- **WHEN** Tidal has no hit for the query
+- **THEN** the answer is an empty list with `next_page` `null`
+
 #### Scenario: Several kinds
 - **WHEN** albums and tracks are requested
 - **THEN** the first page contains results of both kinds, if both have any
@@ -29,6 +37,10 @@ The service SHALL resolve links to albums, tracks and playlists of `tidal.com`, 
 - **WHEN** `https://tidal.com/browse/album/123?u` is resolved
 - **THEN** the album 123 is returned
 
+#### Scenario: Track and playlist links
+- **WHEN** `https://listen.tidal.com/track/456` or a link to a playlist is resolved
+- **THEN** the track or the playlist is returned
+
 #### Scenario: Artist link
 - **WHEN** a link to an artist is resolved
 - **THEN** the answer is `422` with `unsupported_link`
@@ -36,6 +48,10 @@ The service SHALL resolve links to albums, tracks and playlists of `tidal.com`, 
 #### Scenario: Look-alike host
 - **WHEN** `https://tidal.com.example.org/album/123` is resolved
 - **THEN** the answer is `422` with `unsupported_link` and no request is sent
+
+#### Scenario: Item of a link gone
+- **WHEN** a supported link leads to an album that Tidal no longer has
+- **THEN** the answer is `404` with `not_found`
 
 ### Requirement: Resolved tracks
 Resolving SHALL return all tracks of the item in their order, whatever their number, with ISRC and duration as far as Tidal knows them. Videos SHALL be left out. Tracks that are not available for the account SHALL be returned with `offered` `null`.

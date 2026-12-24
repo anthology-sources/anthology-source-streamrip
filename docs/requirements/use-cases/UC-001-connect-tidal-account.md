@@ -43,6 +43,14 @@ An admin starts the login in the source settings, because Tidal is new or its st
 - **Success:** the service is logged in and stays so across restarts, or, after a logout, holds nothing of the session.
 - **Guarantee:** no answer, message or log contains tokens or the device code.
 
+## Acceptance criteria
+
+1. **Given** a fresh installation, **when** an admin starts the login and confirms the link, **then** a search on Tidal gives results without any further step (US-001).
+2. **Given** a connected account, **when** the service restarts and eight days pass, **then** the account is still connected (US-001).
+3. **Given** any failed, refused, expired or cancelled login, **when** the admin starts again, **then** a new link is given (US-001).
+4. **Given** a connected account, **when** the admin logs out, **then** the state volume holds no tokens and a search is refused with "login required" (US-002).
+5. **Given** the complete log of these steps, **when** it is searched for the tokens and the device code, **then** none is found (US-001).
+
 ## Derived requirements
 
 Change `tidal-source-service`:

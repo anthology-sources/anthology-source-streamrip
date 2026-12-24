@@ -29,13 +29,30 @@
    - **when** I order it,
    - **then** both arrive.
 
+6. **Protected track**
+   - **Given** Tidal delivers a track only encrypted,
+   - **when** I order it,
+   - **then** it fails with this reason, and nothing of it is downloaded.
+7. **Smaller files**
+   - **Given** a track is available as FLAC,
+   - **when** I order it as AAC 320,
+   - **then** I get AAC 320.
+8. **Cover**
+   - **Given** the album has a front cover,
+   - **when** the order is done,
+   - **then** the files contain it.
+9. **Disk full**
+   - **Given** the volume is full,
+   - **when** a track is downloaded,
+   - **then** it fails with this reason, and no unfinished file remains.
+
 ## Requirements
 
 Change `tidal-source-service`:
 
 - `downloads` – Complete files only (criteria 1, 2)
-- `downloads` – Tags and cover (criterion 1)
-- `downloads` – Quality of a download (criterion 3)
-- `downloads` – Failed tracks (criterion 4)
-- `downloads` – No decryption (criterion 4)
+- `downloads` – Tags and cover (criteria 1, 8)
+- `downloads` – Quality of a download (criteria 3, 7)
+- `downloads` – Failed tracks (criteria 4, 9)
+- `downloads` – No decryption (criterion 6)
 - `downloads` – File names (criterion 5)

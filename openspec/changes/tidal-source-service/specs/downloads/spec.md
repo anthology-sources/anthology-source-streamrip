@@ -16,6 +16,10 @@ The service SHALL write downloads only below the requested target and SHALL refu
 ### Requirement: Quality of a download
 A track SHALL be downloaded in the requested quality or, if the service cannot get it, in the next lower one that is available; `best` means the highest the service can get. The service MUST NOT deliver a higher quality than requested or convert audio.
 
+#### Scenario: Best quality
+- **WHEN** `best` is requested for a track that is available as FLAC and as AAC
+- **THEN** the track is delivered as FLAC with 16 bit and 44,100 Hz
+
 #### Scenario: Requested quality missing
 - **WHEN** `flac_cd` is requested for a track that exists only as AAC
 - **THEN** the track is delivered as AAC, unchanged
@@ -42,6 +46,10 @@ A file SHALL get its final name only after its size matches what Tidal announced
 #### Scenario: Connection breaks
 - **WHEN** a connection ends before the announced size is reached
 - **THEN** no file with the final name exists
+
+#### Scenario: Connection stalls
+- **WHEN** no data arrives for 30 seconds during a track
+- **THEN** the attempt ends as a temporary failure
 
 #### Scenario: Error page instead of audio
 - **WHEN** the download address answers with an HTTP error
@@ -70,12 +78,20 @@ Files SHALL be named `<track number> <title>.<extension>`, with the number in at
 - **WHEN** a title is `AC/DC: ../Live?`
 - **THEN** the file lies directly in the target folder and its name contains none of `/ : ?`
 
+#### Scenario: Very long title
+- **WHEN** a title has 300 characters
+- **THEN** the file name has at most 200 bytes, is valid UTF-8 and keeps its extension
+
 ### Requirement: Tags and cover
 Every file SHALL carry title, artist, album, album artist, track and disc number, release date and ISRC as far as Tidal knows them, and the album's front cover if there is one. A missing cover MUST NOT let the track fail.
 
 #### Scenario: Tags written
 - **WHEN** a track with an ISRC is downloaded
 - **THEN** its file contains the title, artist, album, track number and ISRC that resolving returned
+
+#### Scenario: Cover embedded
+- **WHEN** the album of a track has a front cover
+- **THEN** the file contains it
 
 #### Scenario: Cover not available
 - **WHEN** the cover cannot be downloaded
@@ -88,6 +104,10 @@ A track SHALL be tried at most three times, with growing pauses, when it fails f
 - **WHEN** the connection breaks once during a track
 - **THEN** the track is downloaded again and ends as `done`
 
+#### Scenario: Persistent interruption
+- **WHEN** a track fails three times for a temporary reason
+- **THEN** its item is `failed` with that reason and is not tried again
+
 #### Scenario: Not available in the region
 - **WHEN** Tidal refuses a track for the account's region
 - **THEN** its item is `failed` with that reason after one attempt
@@ -96,6 +116,10 @@ A track SHALL be tried at most three times, with growing pauses, when it fails f
 #### Scenario: Disk full
 - **WHEN** a file cannot be written because the volume is full
 - **THEN** its item is `failed` with that reason and the unfinished file is deleted
+
+#### Scenario: Nothing downloaded
+- **WHEN** all tracks of a task have failed
+- **THEN** the task is `failed`
 
 #### Scenario: Partly failed task
 - **WHEN** nine of ten tracks are done and one has failed
@@ -160,3 +184,7 @@ The service SHALL download one track at a time by default. The number SHALL be c
 - **WHEN** two tasks run with the default setting
 - **THEN** at no time are two tracks downloaded at once
 - **AND** both tasks make progress in turn
+
+#### Scenario: Higher setting
+- **WHEN** three tracks at the same time are configured and a task has ten
+- **THEN** up to three tracks are downloaded at once, and never more

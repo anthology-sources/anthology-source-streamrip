@@ -33,6 +33,32 @@ The service SHALL implement every endpoint of the core's source service interfac
 - **WHEN** a download is running or its connection has stalled
 - **THEN** the health request is answered within one second
 
+#### Scenario: Rate limit active
+- **WHEN** Tidal has reported a rate limit that has not ended
+- **THEN** `rate_limited_until` names its end
+
+### Requirement: Configuration
+The service SHALL be configured only by environment variables: the port (`ANTHOLOGY_SOURCE_PORT`, default 8420), the requests per minute (`ANTHOLOGY_SOURCE_REQUESTS_PER_MINUTE`, 1 to 60, default 60), the tracks downloaded at the same time (`ANTHOLOGY_SOURCE_PARALLEL_DOWNLOADS`, 1 to 4, default 1) and the log level (`ANTHOLOGY_SOURCE_LOG_LEVEL`, default `info`). It SHALL start without any of them.
+
+#### Scenario: Defaults
+- **WHEN** the service starts without any of these variables
+- **THEN** it listens on port 8420 and uses the defaults
+
+#### Scenario: Value out of range
+- **WHEN** the service is started with 10 tracks at the same time
+- **THEN** it does not start, and the log names the variable and the allowed range
+
+### Requirement: Container
+The service SHALL run as a container without root rights and SHALL write only to its state volume and the imports volume. A volume it cannot write to SHALL be reported in the log and in the `message` of `GET /v1/health`.
+
+#### Scenario: Rootless container
+- **WHEN** the image is started with both volumes and a read-only root file system
+- **THEN** `GET /v1/health` answers and the process does not run as root
+
+#### Scenario: Imports volume not writable
+- **WHEN** the imports volume is missing or read-only
+- **THEN** the service runs, and the health message names the problem
+
 ### Requirement: Rate limits
 The service SHALL send at most 60 requests per minute to the provider's API by default (configurable), shared by all functions. When the provider reports a rate limit, the service SHALL NOT contact its API before the time the provider names or, if it names none, before a waiting time that starts at 60 seconds and doubles up to 15 minutes.
 
@@ -40,6 +66,10 @@ The service SHALL send at most 60 requests per minute to the provider's API by d
 - **WHEN** a search arrives while a rate limit is active
 - **THEN** the answer is `rate_limited` with the remaining seconds in `retry_after`
 - **AND** no request is sent to Tidal
+
+#### Scenario: Request budget used up
+- **WHEN** more than 60 requests to Tidal are due within a minute with the default setting
+- **THEN** the further ones are sent later, and at most 60 were sent in that minute
 
 #### Scenario: Provider names no time
 - **WHEN** Tidal answers with a rate limit twice in a row without a time
