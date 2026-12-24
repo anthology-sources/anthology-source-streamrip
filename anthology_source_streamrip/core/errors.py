@@ -30,6 +30,13 @@ class LoginRequired(SourceError):
     status = 401
 
 
+class LogoutIncomplete(SourceError):
+    """Something of the session is still stored; the core repeats the logout."""
+
+    code = "logout_incomplete"
+    status = 500
+
+
 class RateLimited(SourceError):
     code = "rate_limited"
     status = 429

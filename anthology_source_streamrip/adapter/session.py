@@ -11,7 +11,11 @@ from anthology_source_streamrip.adapter.auth import Link, Refused, TidalAuth, Un
 from anthology_source_streamrip.adapter.base import DeviceLogin
 from anthology_source_streamrip.adapter.store import Session, SessionStore
 from anthology_source_streamrip.core.clock import Clock
-from anthology_source_streamrip.core.errors import LoginRequired, UpstreamFailed
+from anthology_source_streamrip.core.errors import (
+    LoginRequired,
+    LogoutIncomplete,
+    UpstreamFailed,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +157,7 @@ class TidalSession:
             self._store.delete()
         except OSError as error:
             logger.error("The stored session cannot be deleted (%s).", error.strerror)
-            raise UpstreamFailed("The stored session could not be deleted.") from error
+            raise LogoutIncomplete("The stored session could not be deleted.") from error
         logger.info("Logged out of Tidal.")
 
     # --- renewal
