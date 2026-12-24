@@ -45,7 +45,7 @@ Requirements use **SHALL/MUST**; every requirement has at least one `#### Scenar
 anthology_source_streamrip/
   api/         FastAPI routes of the v1 interface (info, search, resolve, download, tasks, health)
   adapter/     thin wrapper around streamrip (search, resolve, download)
-  tasks/       download tasks, progress, server-sent events, restart recovery
+  tasks/       download tasks, progress, restart recovery
   core/        configuration, paths, logging, version
 docs/requirements/  use cases and user stories
 openspec/      specs (truth) and changes
@@ -72,6 +72,8 @@ podman build -t anthology-source-streamrip -f Containerfile .
 ```
 
 Run the tests and linters before finishing a task.
+
+`uv run python -m anthology_source_streamrip --fake` serves test data for trying the service with a real core; outside the container set `ANTHOLOGY_SOURCE_IMPORTS_DIR` and `ANTHOLOGY_SOURCE_STATE_DIR` to existing folders. `deploy/smoke-test.sh <image>` starts and checks a built image.
 
 ## Tests
 

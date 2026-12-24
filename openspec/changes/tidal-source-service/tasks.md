@@ -1,17 +1,17 @@
 # Tasks
 
-Each group is one sprint of `docs/sprint-plan.md` and one pull request. A test names the scenarios it proves (design decision 8).
+Each group is one sprint of `docs/sprint-plan.md` and one pull request. A test names the scenarios it proves (design decision 9).
 
 ## 1. Walking skeleton
 
-- [ ] 1.1 `pyproject.toml` with uv, ruff, pytest and the pinned streamrip; packages as in `AGENTS.md`; verify that the documented commands run
-- [ ] 1.2 Configuration from the environment; verify with the scenarios of `service` – Configuration
-- [ ] 1.3 Models of the contract and the error form, including validation errors; verify with the scenarios of `service` – Interface v1
-- [ ] 1.4 Adapter interface with its own types and errors, and a fake adapter for tests and development
-- [ ] 1.5 All routes on the fake adapter; verify with contract tests for every endpoint and error code
-- [ ] 1.6 `GET /v1/health` with volume problems; verify with the scenario Imports volume not writable
-- [ ] 1.7 `Containerfile` and CI (tests, linters, `openspec validate --all --strict`, image build); verify with the scenario Rootless container
-- [ ] 1.8 Remove server-sent events from `README.md` and `AGENTS.md` (#3)
+- [x] 1.1 `pyproject.toml` with uv, ruff, pytest and the pinned streamrip; packages as in `AGENTS.md`; verify that the documented commands run
+- [x] 1.2 Configuration from the environment; verify with the scenarios of `service` – Configuration
+- [x] 1.3 Models of the contract and the error form, including validation errors; verify with the scenarios of `service` – Interface v1
+- [x] 1.4 Adapter interface with its own types and errors, and a fake adapter for tests and development
+- [x] 1.5 All routes on the fake adapter; verify with contract tests for every endpoint and error code
+- [x] 1.6 `GET /v1/health` with volume problems; verify with the scenario Imports volume not writable
+- [x] 1.7 `Containerfile` and CI (tests, linters, `openspec validate --all --strict`, image build); verify with the scenario Rootless container
+- [x] 1.8 Remove server-sent events from `README.md` and `AGENTS.md` (#3)
 
 ## 2. Tidal session
 

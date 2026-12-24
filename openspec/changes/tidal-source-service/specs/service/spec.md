@@ -38,7 +38,7 @@ The service SHALL implement every endpoint of the core's source service interfac
 - **THEN** `rate_limited_until` names its end
 
 ### Requirement: Configuration
-The service SHALL be configured only by environment variables: the port (`ANTHOLOGY_SOURCE_PORT`, default 8420), the requests per minute (`ANTHOLOGY_SOURCE_REQUESTS_PER_MINUTE`, 1 to 60, default 60), the tracks downloaded at the same time (`ANTHOLOGY_SOURCE_PARALLEL_DOWNLOADS`, 1 to 4, default 1) and the log level (`ANTHOLOGY_SOURCE_LOG_LEVEL`, default `info`). It SHALL start without any of them.
+The service SHALL be configured only by environment variables: the port (`ANTHOLOGY_SOURCE_PORT`, default 8420), the requests per minute (`ANTHOLOGY_SOURCE_REQUESTS_PER_MINUTE`, 1 to 60, default 60), the parallel downloads (`ANTHOLOGY_SOURCE_PARALLEL_DOWNLOADS`, 1 to 4, default 1) and the log level (`ANTHOLOGY_SOURCE_LOG_LEVEL`, default `info`). It SHALL start without any of them. Other mount points MAY be set for development.
 
 #### Scenario: Defaults
 - **WHEN** the service starts without any of these variables

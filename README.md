@@ -19,7 +19,7 @@ Implements the source service interface v1 defined by the core: [`docs/architect
 | `POST /v1/search` | search albums, tracks, playlists |
 | `POST /v1/resolve` | resolve a link into items with ISRC, duration and offered quality |
 | `POST /v1/download` | download items into the shared `imports` volume; returns a task ID |
-| `GET /v1/tasks/{id}` | progress and result (also as server-sent events) |
+| `GET /v1/tasks/{id}` | progress and result |
 | `DELETE /v1/tasks/{id}` | cancel a task |
 | `GET /v1/health` | health, version, login state |
 
@@ -40,15 +40,25 @@ Docker/Compose users merge `deploy/compose.snippet.yaml` into Anthology's `compo
 
 The service listens on port 8420 (`ANTHOLOGY_SOURCE_PORT`); ports 8420–8429 are reserved for source services.
 
+## Settings
+
+All settings are optional environment variables.
+
+| Variable | Default | Allowed |
+|---|---|---|
+| `ANTHOLOGY_SOURCE_PORT` | 8420 | 1 to 65535 |
+| `ANTHOLOGY_SOURCE_REQUESTS_PER_MINUTE` | 60 | 1 to 60 |
+| `ANTHOLOGY_SOURCE_PARALLEL_DOWNLOADS` | 1 | 1 to 4 |
+| `ANTHOLOGY_SOURCE_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` |
+
 ## Status
 
-Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
+The foundation is built: the container runs, the core finds the service, and every endpoint answers. Connecting to Tidal, searching and downloading follow; until then the service reports that it is logged out. No image is published yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
 
 Open points:
 
 - [#1](https://github.com/anthology-sources/anthology-source-streamrip/issues/1) – implement the device login of the v1 contract for Tidal
 - [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
-- [#3](https://github.com/anthology-sources/anthology-source-streamrip/issues/3) – server-sent events are documented here but not part of the v1 contract
 - [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them
 - [#6](https://github.com/anthology-sources/anthology-source-streamrip/issues/6) – streamrip's Tidal search drops single hits and stops at 100
 - [#7](https://github.com/anthology-sources/anthology-source-streamrip/issues/7) – streamrip logs the device code and provider answers
