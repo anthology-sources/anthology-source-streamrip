@@ -90,7 +90,7 @@ The service SHALL report `logged_in` as `false` only when there is no session or
 - **AND** only a refused renewal ends the session
 
 ### Requirement: Logout
-A logout SHALL delete the stored session and cancel a pending login without depending on Tidal. If the stored session cannot be deleted, the answer SHALL be an error.
+A logout SHALL delete the stored session and cancel a pending login without depending on Tidal. As long as anything of the session is stored after that, the answer SHALL be `logout_incomplete`, and every further logout SHALL try the deletion again.
 
 #### Scenario: Logged out
 - **WHEN** the service is logged out and restarted
@@ -102,7 +102,8 @@ A logout SHALL delete the stored session and cancel a pending login without depe
 
 #### Scenario: Session cannot be deleted
 - **WHEN** a logout is requested while the state volume is read-only
-- **THEN** the answer is an error, and the service is logged out until it restarts
+- **THEN** the answer is `500` with `logout_incomplete`, and `logged_in` is `false`
+- **AND** a repeated logout answers `204` once the volume is writable again
 
 #### Scenario: Renewal running during the logout
 - **WHEN** a renewal ends successfully after the logout

@@ -128,6 +128,7 @@ class Error(Strict):
         "rate_limited",
         "invalid_request",
         "upstream_failed",
+        "logout_incomplete",
     ]
     message: Annotated[str, StringConstraints(min_length=1)]
 

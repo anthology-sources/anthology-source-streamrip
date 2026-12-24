@@ -14,7 +14,7 @@ from httpx2 import ASGITransport, AsyncClient
 from anthology_source_streamrip.adapter.store import SessionStore
 from anthology_source_streamrip.api.app import create_app
 from anthology_source_streamrip.core.config import Settings
-from anthology_source_streamrip.core.errors import LoginRequired, UpstreamFailed
+from anthology_source_streamrip.core.errors import LoginRequired, LogoutIncomplete, UpstreamFailed
 from tests.contract import schema
 from tests.tidal import (
     BROKEN,
@@ -515,15 +515,32 @@ async def test_logout_during_a_login(service: Running) -> None:
 @pytest.mark.skipif(os.geteuid() == 0, reason="root may write everywhere")
 async def test_logout_that_cannot_delete_says_so(service: Running, settings: Settings) -> None:
     await service.log_in()
-    settings.state_dir.chmod(0o500)
-    try:
-        with pytest.raises(UpstreamFailed):
-            await service.adapter.logout()
-        assert not service.adapter.logged_in
-    finally:
-        settings.state_dir.chmod(0o700)
+    transport = ASGITransport(create_app(settings, service.adapter))
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        settings.state_dir.chmod(0o500)
+        try:
+            for _ in range(2):  # also when the service is logged out already
+                response = await client.post("/v1/logout")
+                assert response.status_code == 500
+                error = schema.Error.model_validate_json(response.text)
+                assert error.error == "logout_incomplete"
+                assert error.message
+                assert not service.adapter.logged_in
+        finally:
+            settings.state_dir.chmod(0o700)
 
-    await service.adapter.logout()  # once the volume is repaired
+        assert (await client.post("/v1/logout")).status_code == 204  # as the core repeats it
+    assert stored(settings) is None
+
+
+async def test_leftover_does_not_keep_the_session(service: Running, settings: Settings) -> None:
+    """What cannot be deleted does not keep the rest from being deleted."""
+    await service.log_in()
+    (settings.state_dir / ".session.json.part").mkdir()
+
+    with pytest.raises(LogoutIncomplete):
+        await service.adapter.logout()
+
     assert stored(settings) is None
 
 

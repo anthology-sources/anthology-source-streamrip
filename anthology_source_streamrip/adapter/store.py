@@ -63,5 +63,8 @@ class SessionStore:
         os.replace(self._part, self._file)
 
     def delete(self) -> None:
-        self._part.unlink(missing_ok=True)
-        self._file.unlink(missing_ok=True)
+        """Raises OSError if anything of the session is still stored."""
+        try:
+            self._part.unlink(missing_ok=True)
+        finally:
+            self._file.unlink(missing_ok=True)
