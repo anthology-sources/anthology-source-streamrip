@@ -42,7 +42,7 @@ The service listens on port 8420 (`ANTHOLOGY_SOURCE_PORT`); ports 8420–8429 ar
 
 ## Status
 
-Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login.
+Placeholder – nothing built yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress.
 
 Open points:
 
@@ -50,3 +50,7 @@ Open points:
 - [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
 - [#3](https://github.com/anthology-sources/anthology-source-streamrip/issues/3) – server-sent events are documented here but not part of the v1 contract
 - [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them
+- [#6](https://github.com/anthology-sources/anthology-source-streamrip/issues/6) – streamrip's Tidal search drops single hits and stops at 100
+- [#7](https://github.com/anthology-sources/anthology-source-streamrip/issues/7) – streamrip logs the device code and provider answers
+- [#8](https://github.com/anthology-sources/anthology-source-streamrip/issues/8) – streamrip's downloads are unchecked and block the event loop
+- [#9](https://github.com/anthology-sources/anthology-source-streamrip/issues/9) – no lossless hi-res from Tidal with streamrip 2.1.0

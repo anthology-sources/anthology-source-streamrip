@@ -26,6 +26,18 @@ Instructions for AI coding agents (Claude Code, opencode and others) working in 
 - **Report progress** per item; downloads must be resumable or restartable after a container restart.
 - **Health:** `GET /v1/health` reports version, upstream reachability and login state.
 
+## Spec-driven workflow (OpenSpec)
+
+As in the core repository. The source of truth for behavior is `openspec/specs/<domain>/spec.md`; the domains are `service`, `session`, `catalogue` and `downloads`. Use cases and user stories are in `docs/requirements/`.
+
+1. Before implementing anything that changes behavior, read the contract and the affected specs.
+2. New or changed behavior needs an OpenSpec change in `openspec/changes/<change-name>/` (proposal, design if needed, tasks, delta specs).
+3. Implement only what the change's tasks describe; tick tasks off as you go.
+4. Archive the change when done so that the specs reflect the new state.
+5. Specs never repeat the contract; they define what it leaves open.
+
+Requirements use **SHALL/MUST**; every requirement has at least one `#### Scenario:` with **WHEN/THEN**. A test names the scenarios it proves: `@pytest.mark.scenario("<spec> > <requirement> > <scenario>")`.
+
 ## Structure
 
 ```
@@ -34,6 +46,8 @@ anthology_source_streamrip/
   adapter/     thin wrapper around streamrip (search, resolve, download)
   tasks/       download tasks, progress, server-sent events, restart recovery
   core/        configuration, paths, logging, version
+docs/requirements/  use cases and user stories
+openspec/      specs (truth) and changes
 tests/
   unit/        tests of adapter mapping and task handling with streamrip mocked
   contract/    tests against the v1 contract schema of the core
@@ -52,6 +66,7 @@ deploy/
 
 ```
 uv sync && uv run pytest && uv run ruff check . && uv run ruff format --check .
+openspec validate --all --strict
 podman build -t anthology-source-streamrip -f Containerfile .
 ```
 
