@@ -373,7 +373,10 @@ async def test_temporary_failure_of_a_renewal(service: Running, answer: object) 
 
     await service.clock.advance(WEEK - DAY)
     assert service.adapter.logged_in
-    assert service.adapter.problem
+    if answer == (429, {}):
+        assert service.adapter.rate_limited_until
+    else:
+        assert service.adapter.problem
     await service.clock.advance(60)
 
     assert service.tidal.count("renew") == 2

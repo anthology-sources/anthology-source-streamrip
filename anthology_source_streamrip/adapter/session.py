@@ -14,6 +14,7 @@ from anthology_source_streamrip.core.clock import Clock
 from anthology_source_streamrip.core.errors import (
     LoginRequired,
     LogoutIncomplete,
+    RateLimited,
     UpstreamFailed,
 )
 
@@ -90,6 +91,8 @@ class TidalSession:
             except Unavailable:
                 self.problem = UNREACHABLE
                 message = UNREACHABLE
+            except RateLimited as error:
+                message = str(error)
             except Refused:
                 message = "Tidal refused to start a login."
             else:
@@ -120,6 +123,8 @@ class TidalSession:
                 outcome = await self._auth.poll(link, self._clock.now())
             except Unavailable:
                 self.problem = UNREACHABLE
+                continue
+            except RateLimited:
                 continue
             self.problem = None
             if outcome == "slow_down":
@@ -181,8 +186,9 @@ class TidalSession:
                 pause = RETRY_SECONDS
             except LoginRequired:
                 return
-            except (Unavailable, UpstreamFailed):
-                self.problem = UNREACHABLE
+            except (Unavailable, UpstreamFailed, RateLimited) as error:
+                if not isinstance(error, RateLimited):  # the health reports its end
+                    self.problem = UNREACHABLE
                 await self._clock.sleep(pause)
                 pause = min(pause * 2, RETRY_MAX)
 

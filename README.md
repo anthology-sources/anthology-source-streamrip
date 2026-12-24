@@ -59,12 +59,11 @@ A logout deletes this session. It does not withdraw the access at Tidal, because
 
 ## Status
 
-The foundation is built: the container runs, the core finds the service, and every endpoint answers. A Tidal account can be connected and disconnected. Searching and downloading follow. No image is published yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
+The foundation is built: the container runs, the core finds the service, and every endpoint answers. A Tidal account can be connected and disconnected, and Tidal can be searched. Downloading follows. Nothing of this has been checked with a real account yet ([#15](https://github.com/anthology-sources/anthology-source-streamrip/issues/15)). No image is published yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
 
 Open points:
 
 - [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
 - [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them
-- [#6](https://github.com/anthology-sources/anthology-source-streamrip/issues/6) – streamrip's Tidal search drops single hits and stops at 100
 - [#8](https://github.com/anthology-sources/anthology-source-streamrip/issues/8) – streamrip's downloads are unchecked and block the event loop
 - [#9](https://github.com/anthology-sources/anthology-source-streamrip/issues/9) – no lossless hi-res from Tidal with streamrip 2.1.0

@@ -64,6 +64,10 @@ An interrupted track starts again from its beginning: tracks are small, and stre
 
 The defaults are careful on purpose: a blocked account is worse than a slow order.
 
+The service counts the requests itself, over any 60 seconds and including those of the login. streamrip's limiter would allow up to twice as many in the first minute, so it is switched off.
+
+A playlist of more than about 5,800 tracks needs more requests than a minute allows and is refused with a message. The core waits ten seconds for an answer, so it could not be read piece by piece either.
+
 ### 6. Cover
 
 The front cover is embedded with up to 1280 pixels, the largest size that streamrip offers for Tidal. The core reads embedded covers on import and ranks them itself, so no separate image files are written.

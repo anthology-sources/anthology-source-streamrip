@@ -7,8 +7,8 @@ A sprint is defined by its goal, not by a number of days: it ends when its pull 
 | Sprint | Goal | Stories accepted | Issues | State |
 |---|---|---|---|---|
 | 1 – Walking skeleton | The core finds the service in a container; every endpoint answers with test data | – (parts of US-007) | #3 | done |
-| 2 – Tidal session | An admin connects and disconnects a real Tidal account | US-001 | #1, #7 | in review, check by hand open |
-| 3 – Catalogue | Users search Tidal and open links | US-003, US-004 | #6, #9 | planned |
+| 2 – Tidal session | An admin connects and disconnects a real Tidal account | US-001 | #1, #7 | merged, check by hand open (#15) |
+| 3 – Catalogue | Users search Tidal and open links | US-003, US-004 | #6, #9 | in review |
 | 4 – Download tasks | Orders with test data survive restarts, waiting and cancelling | US-002 | – | planned |
 | 5 – Tidal downloads | A real album arrives complete and tagged | US-005, US-006, US-008 | #4, #8 | planned |
 | 6 – Acceptance and release | Anyone can install the published image | US-007, UC-001 to UC-004 | – | planned |
@@ -25,11 +25,11 @@ Sprints 3 and 4 do not depend on each other and may change places.
 
 ## Decision after sprint 2
 
-Task 2.6 checks with a real account whether Tidal gives the service unencrypted streams.
+Task 2.6 checks with a real account whether Tidal gives the service unencrypted streams. The maintainer has postponed it (#15). Sprint 3 does not depend on it, so it is built before; the downloads do, so the check has to be done before sprint 4.
 
 - **Yes:** the plan continues.
 - **Only in AAC:** the service offers `aac_320` only; the specs are changed first.
-- **No:** the plan stops before sprint 3. The rule against decryption stays, so another way to Tidal would be needed.
+- **No:** the plan stops before sprint 4. The rule against decryption stays, so another way to Tidal would be needed.
 
 ## Definition of ready
 
@@ -50,7 +50,7 @@ Task 2.6 checks with a real account whether Tidal gives the service unencrypted 
 | When | What |
 |---|---|
 | Each sprint | review and merge |
-| Sprint 2 | a Tidal account: confirm the login link and withdraw the access once |
+| Before sprint 4 | a Tidal account (#15): confirm the login link and withdraw the access once |
 | Sprint 5 and 6 | an Anthology installation for the acceptance by hand |
 | Sprint 6 | permission to publish packages for `ghcr.io/anthology-sources` |
 

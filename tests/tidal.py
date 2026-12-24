@@ -80,6 +80,11 @@ class FakeTidal:
     device_extra: dict[str, Any] = field(default_factory=dict)
     accepted: Any = 200
     lifetime: int = WEEK
+    # What the API has, by path: an answer, or a list that is given in pages.
+    catalogue: dict[str, Any] = field(default_factory=dict)
+    # Status and headers of the next answers of the API, before it works normally.
+    trouble: list[tuple[int, dict[str, str]]] = field(default_factory=list)
+    refused_tokens: set[str] = field(default_factory=set)
     # Requests wait here while it is cleared.
     gate: asyncio.Event = field(default_factory=asyncio.Event)
     requests: list[str] = field(default_factory=list)
@@ -134,6 +139,24 @@ class FakeTidal:
         self.requests.append("session")
         return web.json_response({}, status=self.accepted)
 
+    async def api(self, request: web.Request) -> web.StreamResponse:
+        path = request.match_info["path"]
+        self.requests.append(path)
+        await self.gate.wait()
+        assert request.query["countryCode"] == "CH"
+        if self.trouble:
+            status, headers = self.trouble.pop(0)
+            return web.json_response({"userMessage": "SECRET"}, status=status, headers=headers)
+        if request.headers["Authorization"].removeprefix("Bearer ") in self.refused_tokens:
+            return web.json_response({"status": 401}, status=401)
+        found = self.catalogue.get(path)
+        if found is None:
+            return web.json_response({"status": 404, "subStatus": 2001}, status=404)
+        if isinstance(found, list):
+            offset, limit = int(request.query.get("offset", 0)), int(request.query["limit"])
+            found = {"items": found[offset : offset + limit], "totalNumberOfItems": len(found)}
+        return web.json_response(found)
+
 
 @dataclass
 class Running:
@@ -151,6 +174,7 @@ class Running:
             clock=self.clock,
             auth_url=str(self.server.make_url("/oauth2")),
             session_url=str(self.server.make_url("/sessions")),
+            api_url=str(self.server.make_url("/v1")),
         )
         await self.adapter.open()
         session = self.adapter.session
@@ -176,6 +200,7 @@ async def running(settings: Settings) -> AsyncIterator[Running]:
     app.router.add_post("/oauth2/device_authorization", tidal.device_authorization)
     app.router.add_post("/oauth2/token", tidal.token)
     app.router.add_get("/sessions", tidal.sessions)
+    app.router.add_get("/v1/{path:.*}", tidal.api)
     async with TestServer(app) as server:
         service = Running(settings, tidal, FakeClock(), server)
         await service.open()
