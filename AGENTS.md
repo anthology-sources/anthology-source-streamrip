@@ -52,6 +52,7 @@ openspec/      specs (truth) and changes
 tests/
   unit/        tests of adapter mapping and task handling with streamrip mocked
   contract/    tests against the v1 contract schema of the core
+tools/         checks by hand, never part of the image
 deploy/
   quadlet/     Quadlet file for the Anthology pod
   compose.snippet.yaml
@@ -73,7 +74,7 @@ podman build -t anthology-source-streamrip -f Containerfile .
 
 Run the tests and linters before finishing a task.
 
-`uv run python -m anthology_source_streamrip --fake` serves test data for trying the service with a real core; outside the container set `ANTHOLOGY_SOURCE_IMPORTS_DIR` and `ANTHOLOGY_SOURCE_STATE_DIR` to existing folders. `deploy/smoke-test.sh <image>` starts and checks a built image.
+`uv run python -m anthology_source_streamrip --fake` serves test data for trying the service with a real core; outside the container set `ANTHOLOGY_SOURCE_IMPORTS_DIR` and `ANTHOLOGY_SOURCE_STATE_DIR` to existing folders. `tools/check_tidal.py` checks the login and the streams by hand with a real account. `deploy/smoke-test.sh <image>` starts and checks a built image.
 
 ## Tests
 

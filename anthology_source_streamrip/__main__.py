@@ -30,7 +30,7 @@ def main(arguments: list[str] | None = None) -> int:
             logging.getLogger(__name__).error(problem)
         return 2
     logging.basicConfig(level=settings.log_level.upper(), format=LOG_FORMAT)
-    adapter: Adapter = FakeAdapter(confirm_after=10.0) if options.fake else TidalAdapter()
+    adapter: Adapter = FakeAdapter(confirm_after=10.0) if options.fake else TidalAdapter(settings)
     uvicorn.run(
         create_app(settings, adapter),
         host=settings.host,

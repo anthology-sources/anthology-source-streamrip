@@ -51,16 +51,20 @@ All settings are optional environment variables.
 | `ANTHOLOGY_SOURCE_PARALLEL_DOWNLOADS` | 1 | 1 to 4 |
 | `ANTHOLOGY_SOURCE_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` |
 
+## Account
+
+An admin connects Tidal in Anthology's source settings by confirming a link. The session is stored in the service's state volume, in a file that only the service can read, and renewed automatically.
+
+A logout deletes this session. It does not withdraw the access at Tidal, because streamrip offers no function for that; you can do so in your Tidal account.
+
 ## Status
 
-The foundation is built: the container runs, the core finds the service, and every endpoint answers. Connecting to Tidal, searching and downloading follow; until then the service reports that it is logged out. No image is published yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
+The foundation is built: the container runs, the core finds the service, and every endpoint answers. A Tidal account can be connected and disconnected. Searching and downloading follow. No image is published yet. The v1 contract in the core repository covers everything needed to start, including the device login. What this service has to do is described in the [use cases and user stories](docs/requirements/README.md) and in the OpenSpec change [`tidal-source-service`](openspec/changes/tidal-source-service/proposal.md), whose tasks show the progress. The [sprint plan](docs/sprint-plan.md) gives the order.
 
 Open points:
 
-- [#1](https://github.com/anthology-sources/anthology-source-streamrip/issues/1) – implement the device login of the v1 contract for Tidal
 - [#2](https://github.com/anthology-sources/anthology-source-streamrip/issues/2) – no machine-readable v1 schema for the contract tests
 - [#4](https://github.com/anthology-sources/anthology-source-streamrip/issues/4) – refuse encrypted Tidal streams instead of decrypting them
 - [#6](https://github.com/anthology-sources/anthology-source-streamrip/issues/6) – streamrip's Tidal search drops single hits and stops at 100
-- [#7](https://github.com/anthology-sources/anthology-source-streamrip/issues/7) – streamrip logs the device code and provider answers
 - [#8](https://github.com/anthology-sources/anthology-source-streamrip/issues/8) – streamrip's downloads are unchecked and block the event loop
 - [#9](https://github.com/anthology-sources/anthology-source-streamrip/issues/9) – no lossless hi-res from Tidal with streamrip 2.1.0

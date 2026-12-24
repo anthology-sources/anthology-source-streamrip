@@ -47,7 +47,7 @@ The service SHALL log in to Tidal with a device login and SHALL ask Tidal for th
 - **THEN** the service does not become logged in through it
 
 ### Requirement: Session kept and renewed
-The service SHALL keep its session in the state volume across restarts and SHALL renew it at least one day before the access token expires. A stored session MUST always be complete: an interrupted write SHALL leave the previous one usable.
+The service SHALL keep its session in the state volume across restarts and SHALL renew it at least one day before the access token expires, or after half its time if it is valid for less than two days. A stored session MUST always be complete: an interrupted write SHALL leave the previous one usable.
 
 #### Scenario: Service restarted
 - **WHEN** the service restarts with a stored session
@@ -60,6 +60,10 @@ The service SHALL keep its session in the state volume across restarts and SHALL
 #### Scenario: Write interrupted
 - **WHEN** the service is killed while it stores renewed tokens
 - **THEN** it finds a complete session at the next start
+
+#### Scenario: Short-lived token
+- **WHEN** Tidal gives access tokens that are valid for two hours
+- **THEN** the service renews the session once per hour
 
 #### Scenario: Restart without network
 - **WHEN** the service starts with a stored session and Tidal is unreachable
@@ -86,7 +90,7 @@ The service SHALL report `logged_in` as `false` only when there is no session or
 - **AND** only a refused renewal ends the session
 
 ### Requirement: Logout
-A logout SHALL delete the stored session and cancel a pending login without depending on Tidal.
+A logout SHALL delete the stored session and cancel a pending login without depending on Tidal. If the stored session cannot be deleted, the answer SHALL be an error, so that the core repeats the logout.
 
 #### Scenario: Logged out
 - **WHEN** the service is logged out and restarted
@@ -95,6 +99,10 @@ A logout SHALL delete the stored session and cancel a pending login without depe
 #### Scenario: Tidal unreachable
 - **WHEN** a logout is requested while Tidal cannot be reached
 - **THEN** the answer is `204` and the session is deleted
+
+#### Scenario: Session cannot be deleted
+- **WHEN** a logout is requested while the state volume is read-only
+- **THEN** the answer is an error, and the service is logged out until it restarts
 
 #### Scenario: Renewal running during the logout
 - **WHEN** a renewal ends successfully after the logout

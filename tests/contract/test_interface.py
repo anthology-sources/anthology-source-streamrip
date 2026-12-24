@@ -29,7 +29,7 @@ def refused(response: Response, status: int, code: str) -> schema.Error:
 
 @pytest.mark.scenario("service > Interface v1 > Service described")
 def test_info_describes_the_service(settings: Settings) -> None:
-    client = TestClient(create_app(settings, TidalAdapter()))
+    client = TestClient(create_app(settings, TidalAdapter(settings)))
 
     info = valid(client.get("/v1/info"), schema.Info)
 
@@ -55,19 +55,15 @@ def test_health(client: TestClient, adapter: FakeAdapter) -> None:
     assert health.rate_limited_until == adapter.rate_limited_until
 
 
-def test_version_without_tidal_says_so(settings: Settings) -> None:
-    client = TestClient(create_app(settings, TidalAdapter()))
-
-    health = valid(client.get("/v1/health"), schema.Health)
-    assert health.logged_in is False
-    assert health.message
-    login = valid(client.post("/v1/login/device"), schema.DeviceLogin)
-    assert login.state == "failed"
-    assert login.message
-    refused(client.post("/v1/search", json={"query": "x"}), 401, "login_required")
-    refused(client.post("/v1/resolve", json={"ref": "album:1"}), 401, "login_required")
-    assert client.delete("/v1/login/device").status_code == 204
-    assert client.post("/v1/logout").status_code == 204
+def test_tidal_without_a_session(settings: Settings) -> None:
+    with TestClient(create_app(settings, TidalAdapter(settings))) as client:
+        health = valid(client.get("/v1/health"), schema.Health)
+        assert (health.ok, health.logged_in, health.message) == (True, False, None)
+        assert valid(client.get("/v1/login/device"), schema.DeviceLogin).state == "none"
+        refused(client.post("/v1/search", json={"query": "x"}), 401, "login_required")
+        refused(client.post("/v1/resolve", json={"ref": "album:1"}), 401, "login_required")
+        assert client.delete("/v1/login/device").status_code == 204
+        assert client.post("/v1/logout").status_code == 204
 
 
 @pytest.mark.scenario("service > Interface v1 > Field login refused")
@@ -246,7 +242,10 @@ def test_refused_values_are_not_repeated(client: TestClient) -> None:
 
 @pytest.mark.scenario("service > Interface v1 > Unexpected error")
 def test_unexpected_errors_hide_details(
-    client: TestClient, adapter: FakeAdapter, monkeypatch: pytest.MonkeyPatch
+    client: TestClient,
+    adapter: FakeAdapter,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     async def broken(*_: object) -> None:
         raise RuntimeError("internal detail")
@@ -257,3 +256,7 @@ def test_unexpected_errors_hide_details(
 
     refused(response, 500, "upstream_failed")
     assert "internal detail" not in response.text
+    # The log says where it happened, but not the text of the error: it may hold a secret.
+    assert "RuntimeError" in caplog.text
+    assert "in search" in caplog.text
+    assert "internal detail" not in caplog.text.replace('RuntimeError("internal detail")', "")
