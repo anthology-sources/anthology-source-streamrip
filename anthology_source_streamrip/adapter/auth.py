@@ -11,12 +11,15 @@ from urllib.parse import urlsplit
 import aiohttp
 from streamrip.client import tidal as streamrip_tidal
 
+from anthology_source_streamrip.adapter.limits import Limits
 from anthology_source_streamrip.adapter.store import Session
 
 SCOPE = "r_usr+w_usr+w_sub"
 DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
 SESSION_URL = "https://api.tidal.com/v1/sessions"
 TIMEOUT = aiohttp.ClientTimeout(total=8)
+# The core waits ten seconds for the start of a login; everything else is tried again later.
+PATIENCE = 1.0
 DAY = 86_400
 CLIENT = aiohttp.encode_basic_auth(streamrip_tidal.CLIENT_ID, streamrip_tidal.CLIENT_SECRET)
 # If the answer names none (streamrip assumes the same).
@@ -49,10 +52,18 @@ Outcome = Literal["pending", "slow_down", "expired", "denied", "failed"]
 
 
 class TidalAuth:
+    """Every function may also raise RateLimited."""
+
     def __init__(
-        self, http: aiohttp.ClientSession, *, url: str | None = None, session_url: str = SESSION_URL
+        self,
+        http: aiohttp.ClientSession,
+        limits: Limits,
+        *,
+        url: str | None = None,
+        session_url: str = SESSION_URL,
     ) -> None:
         self._http = http
+        self._limits = limits
         self._url = url or streamrip_tidal.AUTH_URL
         self._session_url = session_url
 
@@ -121,12 +132,16 @@ class TidalAuth:
 
     async def accepts(self, session: Session) -> bool:
         """Whether Tidal still accepts the access token."""
+        await self._limits.slot(PATIENCE)
         try:
             async with self._http.get(
                 self._session_url,
                 headers={"Authorization": f"Bearer {session.access_token}"},
                 timeout=TIMEOUT,
             ) as response:
+                if response.status == 429:
+                    raise self._limits.limited(response.headers)
+                self._limits.answered()
                 if response.status == 200:
                     return True
                 if response.status == 401:
@@ -138,6 +153,7 @@ class TidalAuth:
     async def _post(
         self, path: str, data: dict[str, str], *, with_secret: bool = False
     ) -> tuple[int, dict[str, Any]]:
+        await self._limits.slot(PATIENCE)
         try:
             async with self._http.post(
                 f"{self._url}/{path}",
@@ -146,10 +162,13 @@ class TidalAuth:
                 timeout=TIMEOUT,
             ) as response:
                 status = response.status
+                if status == 429:
+                    raise self._limits.limited(response.headers)
+                self._limits.answered()
                 answer = await response.json(content_type=None)
         except (aiohttp.ClientError, TimeoutError, ValueError) as error:
             raise Unavailable from error
-        if status == 429 or status >= 500 or not isinstance(answer, dict):
+        if status >= 500 or not isinstance(answer, dict):
             raise Unavailable
         return status, answer
 

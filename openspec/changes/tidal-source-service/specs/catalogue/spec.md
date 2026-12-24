@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Search
-The service SHALL search albums, tracks and playlists and SHALL return the results of the requested kinds page by page, each at most once. It MAY limit the results to the first 100 per kind.
+The service SHALL search albums, tracks and playlists and SHALL return the results of the requested kinds page by page, each at most once. It MAY limit the results to the first 100 per kind, and keep them for up to five minutes. A playlist MAY have `offered` `null` here, since Tidal does not name the quality of its tracks.
 
 #### Scenario: Exactly one hit
 - **WHEN** Tidal has exactly one album for the query
@@ -88,8 +88,16 @@ Resolving SHALL return all tracks of the item in their order, whatever their num
 - **THEN** `offered` is AAC, not lossless, with 320 kbit/s
 
 ### Requirement: Answers in time
-Search and resolve SHALL answer within nine seconds, since the core waits ten; if Tidal has not delivered by then, the answer SHALL be `upstream_failed`.
+Search and resolve SHALL answer within nine seconds, since the core waits ten; if Tidal has not delivered by then, the answer SHALL be `upstream_failed`. If the request budget is used up for longer than that, the answer SHALL be `rate_limited`. A list that needs more requests than the budget of a minute SHALL be refused with `upstream_failed` and a message that says so.
 
 #### Scenario: Tidal hangs
 - **WHEN** Tidal does not answer a search
 - **THEN** the service answers with `upstream_failed` within nine seconds
+
+#### Scenario: Budget used up during a search
+- **WHEN** a search arrives and the next request may be sent only after 50 seconds
+- **THEN** the answer is `rate_limited` with these seconds in `retry_after`
+
+#### Scenario: List too long
+- **WHEN** a playlist with 9,000 tracks is resolved with the default setting
+- **THEN** the answer is `upstream_failed` with a message that the list is too long
